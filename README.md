@@ -50,3 +50,12 @@ This first iteration is a static PWA and can be previewed through GitHub Pages. 
 - Introductory grammar examples and a sentence-ordering exercise for the included sample languages.
 - Local spaced-repetition queue: newly learned vocabulary is scheduled for review and can be rated Sulit / Baik / Mudah. Review scheduling is device-local and is not synchronized across devices.
 - Content and progress remain sample/local-first. A reviewed editorial curriculum, broader question bank, age-banded Kids content, cloud sync, downloadable audio, and full A1–C2 coverage remain future delivery work.
+
+
+## Assessment & Personal Learning Engine — current foundation
+- Local placement diagnostic draws up to eight questions from the selected language's currently available sample vocabulary and phrases.
+- Results are stored locally with date, score, language, profile mode, and answer details. Incorrect terms are added to the local spaced-repetition queue.
+- Reports show learning totals, recent diagnostic results, and assessment history.
+- Kids mode supports selectable age bands (6–8, 9–12, 13–17) to guide age-appropriate content planning.
+- Diagnostic results are explicitly provisional practice estimates, not official CEFR placement or certification. Current sample banks are small and do not yet assess all CEFR levels.
+- Full validated question banks, adaptive sequencing at scale, parent accounts/permissions, and cloud-synced reports remain future work.
