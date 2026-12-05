@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="HYDIBS — Learn. Speak. Connect. Belajar bahasa dengan cara yang menyenangkan, personal, dan bisa dilanjutkan secara offline.">
+  <title>HYDIBS — Learn. Speak. Connect.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./logo-192x192.png">
+  <link rel="apple-touch-icon" href="./logo-192x192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="HYDIBS Home">
+        <img src="./logo-192x192.png" alt="" class="brand-mark">
+        <span><strong>HYDIBS</strong><small>Learn. Speak. Connect.</small></span>
+      </a>
+      <div class="profile-switch">
+        <span class="avatar" id="profileAvatar">A</span>
+        <span class="profile-copy"><strong id="profileName">Adult Learner</strong><small id="profileType">Personal learning</small></span>
+        <button class="icon-button" id="profileSwitch" aria-label="Ganti pengalaman" title="Ganti pengalaman">⌄</button>
+      </div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <span class="nav-label">MENU</span>
+        <a class="nav-link active" href="#home"><span>⌂</span>Beranda</a>
+        <a class="nav-link" href="#learn"><span>▤</span>Belajar</a>
+        <a class="nav-link" href="#practice"><span>◉</span>Latihan</a>
+        <a class="nav-link" href="#progress"><span>↗</span>Progres</a>
+        <span class="nav-label nav-label-spaced">PERSONAL</span>
+        <a class="nav-link" href="#saved"><span>♡</span>Kosakata tersimpan</a>
+        <a class="nav-link" href="#settings"><span>⚙</span>Pengaturan</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-status"><span class="status-dot"></span><span><strong>Mode siap offline</strong><small>Materi tersimpan di perangkat</small></span></div>
+        <div class="sidebar-foot">HYDIBS © 2026</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Ruang belajar <span>/</span> <strong>Beranda</strong></div>
+        <div class="top-actions">
+          <button class="streak-pill" title="Hari belajar beruntun">♨ <span id="streakCount">0 hari</span></button>
+          <button class="icon-button" id="themeQuick" aria-label="Buka pilihan tema" title="Tema tampilan">◐</button>
+          <button class="avatar small-avatar" id="accountButton" aria-label="Profil">A</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" id="dateGreeting">RUANG BELAJAR HARI INI</p>
+          <h1>Terus bertumbuh,<br><em>satu kata setiap hari.</em></h1>
+          <p class="welcome-copy">Belajar bahasa baru dimulai dari langkah kecil. Mari lanjutkan perjalananmu.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="art-sun"></div><div class="art-book">あ<br><span>Aa</span></div><div class="art-orbit"></div></div>
+      </section>
+
+      <section class="learning-overview" id="progress">
+        <div class="section-heading"><div><p class="eyebrow">RINGKASAN HARIAN</p><h2>Target belajarmu</h2></div><button class="text-button" id="editGoal">Atur target ↗</button></div>
+        <div class="overview-grid">
+          <article class="goal-card panel">
+            <div class="goal-top"><span class="mini-icon">◎</span><span class="muted-label">TARGET HARIAN</span><span class="goal-chip">Hari ini</span></div>
+            <div class="goal-number"><strong id="goalDone">0</strong><span>/ <b id="goalTotal">20</b> kata</span></div>
+            <div class="progress-track"><span id="goalProgress"></span></div>
+            <p class="muted">Setiap kata yang kamu kuasai membawa satu langkah lebih dekat.</p>
+          </article>
+          <article class="stat-card panel"><span class="stat-icon lavender">✧</span><p class="muted-label">TOTAL DIPELAJARI</p><strong id="totalLearned">0</strong><small>kosakata tersimpan</small></article>
+          <article class="stat-card panel"><span class="stat-icon peach">◷</span><p class="muted-label">WAKTU BELAJAR</p><strong id="studyTime">0 <small>menit</small></strong><small>hari ini</small></article>
+        </div>
+      </section>
+
+      <section class="continue-section" id="learn">
+        <div class="section-heading"><div><p class="eyebrow">LANJUTKAN PERJALANAN</p><h2>Belajar bahasa</h2></div><button class="text-button" id="allLanguages">Semua bahasa ↗</button></div>
+        <article class="continue-card">
+          <div class="language-symbol">EN</div>
+          <div class="continue-info"><span class="level-tag">PEMULA · A1</span><h3>Bahasa Inggris</h3><p>Unit 01 · Sapaan dan perkenalan</p><div class="course-progress"><span></span></div><small>3 dari 8 pelajaran selesai</small></div>
+          <button class="primary-button" id="continueLearning">Lanjut belajar <span>→</span></button>
+        </article>
+      </section>
+
+      <section class="lower-grid" id="practice">
+        <div class="daily-card panel">
+          <div class="section-heading compact"><div><p class="eyebrow">SEDIKIT DEMI SEDIKIT</p><h2>Kata hari ini</h2></div><span class="day-tag">01 / 05</span></div>
+          <div class="word-line"><div><span class="word-language">ENGLISH</span><h3 id="dailyWord">Curious</h3><p id="dailyMeaning">Ingin tahu · Penasaran</p></div><button class="sound-button" id="speakWord" aria-label="Dengarkan kata">♫</button></div>
+          <div class="word-example"><span>CONTOH KALIMAT</span><p id="dailyExample">“Stay curious and keep learning.”</p><small>Teruslah ingin tahu dan terus belajar.</small></div>
+          <button class="outline-button full-button" id="markLearned">✓ Tandai sudah dipelajari</button>
+        </div>
+        <div class="method-card panel">
+          <div class="section-heading compact"><div><p class="eyebrow">PILIH CARA BELAJARMU</p><h2>Metode belajar</h2></div></div>
+          <div class="method-list">
+            <button class="method-item" data-method="vocabulary"><span class="method-icon mint">Aa</span><span><strong>Kosakata</strong><small>Bangun perbendaharaan kata</small></span><span class="method-arrow">↗</span></button>
+            <button class="method-item" data-method="listening"><span class="method-icon lilac">♫</span><span><strong>Mendengarkan</strong><small>Latih telinga dan pemahaman</small></span><span class="method-arrow">↗</span></button>
+            <button class="method-item" data-method="speaking"><span class="method-icon yellow">◉</span><span><strong>Berbicara</strong><small>Latih pengucapan dan percaya diri</small></span><span class="method-arrow">↗</span></button>
+            <button class="method-item" data-method="quiz"><span class="method-icon pink">✳</span><span><strong>Kuis & permainan</strong><small>Uji pemahaman sambil bermain</small></span><span class="method-arrow">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="phrase-section" id="saved">
+        <div class="section-heading"><div><p class="eyebrow">UNGKAPAN PRAKTIS</p><h2>Kalimat sehari-hari</h2></div><button class="text-button" id="nextPhrase">Kalimat berikutnya ↗</button></div>
+        <article class="phrase-card"><span class="quote-mark">“</span><div><p class="phrase-language">ENGLISH · DAILY CONVERSATION</p><h3 id="phraseText">Could you help me, please?</h3><p id="phraseTranslation">Bisakah kamu membantu saya?</p></div><button class="sound-button" id="speakPhrase" aria-label="Dengarkan kalimat">♫</button></article>
+      </section>
+
+      <footer class="footer"><strong>HYDIBS</strong><span>Learn. Speak. Connect.</span><span>Belajar bahasa, terhubung dengan dunia.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="themeModal" aria-hidden="true">
+    <section class="modal theme-modal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+      <div class="modal-heading"><div><p class="eyebrow">PERSONALISASI</p><h2 id="themeTitle">Pilih suasana belajarmu</h2><p>Ubah tampilan HYDIBS sesuai selera. Pilihanmu akan disimpan.</p></div><button class="icon-button close-modal" data-close="themeModal" aria-label="Tutup">×</button></div>
+      <div class="theme-grid" id="themeGrid">
+        <button class="theme-option selected" data-theme="modern"><span class="theme-preview preview-modern"><i></i><i></i><i></i></span><strong>Modern Premium</strong><small>Elegan & seimbang</small></button>
+        <button class="theme-option" data-theme="retro"><span class="theme-preview preview-retro"><i></i><i></i><i></i></span><strong>Retro / Vintage</strong><small>Hangat & klasik</small></button>
+        <button class="theme-option" data-theme="editorial"><span class="theme-preview preview-editorial"><i></i><i></i><i></i></span><strong>Editorial</strong><small>Tipografi ekspresif</small></button>
+        <button class="theme-option" data-theme="mono"><span class="theme-preview preview-mono"><i></i><i></i><i></i></span><strong>Monochromatic</strong><small>Tenang & minimal</small></button>
+        <button class="theme-option" data-theme="colorblock"><span class="theme-preview preview-colorblock"><i></i><i></i><i></i></span><strong>Color Blocking</strong><small>Berani & kontras</small></button>
+        <button class="theme-option" data-theme="bento"><span class="theme-preview preview-bento"><i></i><i></i><i></i></span><strong>Bento Cards</strong><small>Modular & terstruktur</small></button>
+        <button class="theme-option" data-theme="playful"><span class="theme-preview preview-playful"><i></i><i></i><i></i></span><strong>Playful / Kids</strong><small>Ceria & ramah anak</small></button>
+        <button class="theme-option" data-theme="minimal"><span class="theme-preview preview-minimal"><i></i><i></i><i></i></span><strong>Minimalist</strong><small>Fokus tanpa distraksi</small></button>
+        <button class="theme-option" data-theme="dark"><span class="theme-preview preview-dark"><i></i><i></i><i></i></span><strong>Dark Mode</strong><small>Nyaman di ruang gelap</small></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="goalModal" aria-hidden="true"><section class="modal small-modal" role="dialog" aria-modal="true"><div class="modal-heading"><div><p class="eyebrow">TARGET HARIAN</p><h2>Berapa kata hari ini?</h2><p>Pilih target yang realistis untukmu.</p></div><button class="icon-button close-modal" data-close="goalModal">×</button></div><div class="goal-choices"><button data-goal="20">20 kata</button><button data-goal="50">50 kata</button><button data-goal="100">100 kata</button></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
