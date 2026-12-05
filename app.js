@@ -1,92 +1,53 @@
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
-const storage = {
-  get(key, fallback) { try { const value = localStorage.getItem('hydibs_' + key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem('hydibs_' + key, JSON.stringify(value)); } catch {} }
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const store = {
+  get(k,d){try{const v=localStorage.getItem('hydibs_'+k);return v===null?d:JSON.parse(v)}catch{return d}},
+  set(k,v){try{localStorage.setItem('hydibs_'+k,JSON.stringify(v))}catch{}}
 };
-const state = {
-  theme: storage.get('theme', 'modern'),
-  goal: storage.get('goal', 20),
-  learned: storage.get('learned', 0),
-  total: storage.get('total', 0),
-  experience: storage.get('experience', 'adult'),
-  phrase: 0
+const dictionaries={
+ English:{code:'EN',label:'ENGLISH',words:[['Curious','Ingin tahu · Penasaran','Stay curious and keep learning.','Teruslah ingin tahu dan terus belajar.'],['Journey','Perjalanan','Every journey starts with one step.','Setiap perjalanan dimulai dengan satu langkah.'],['Grateful','Bersyukur','I am grateful for your help.','Saya bersyukur atas bantuanmu.'],['Improve','Meningkatkan','Practice every day to improve.','Berlatihlah setiap hari untuk berkembang.'],['Confident','Percaya diri','Speak with a confident voice.','Berbicaralah dengan percaya diri.']],phrases:[['Could you help me, please?','Bisakah kamu membantu saya?'],['I am learning something new.','Saya sedang mempelajari sesuatu yang baru.'],['Would you mind speaking slowly?','Bisakah kamu berbicara lebih pelan?'],['It is nice to meet you.','Senang bertemu denganmu.']]},
+ Sunda:{code:'SU',label:'BASA SUNDA',words:[['Wilujeng','Selamat','Wilujeng enjing, kumaha damang?','Selamat pagi, apa kabar?'],['Hatur nuhun','Terima kasih','Hatur nuhun kana bantosanana.','Terima kasih atas bantuannya.'],['Diajar','Belajar','Hayu urang diajar basa Sunda.','Mari kita belajar bahasa Sunda.'],['Bagja','Bahagia','Abdi ngarasa bagja dinten ieu.','Saya merasa bahagia hari ini.']],phrases:[['Kumaha damang?','Apa kabar?'],['Hatur nuhun pisan.','Terima kasih banyak.'],['Wilujeng sumping.','Selamat datang.']]},
+ Japanese:{code:'JA',label:'日本語',words:[['こんにちは','Halo','こんにちは。お元気ですか。','Halo, apa kabar?'],['ありがとう','Terima kasih','手伝ってくれてありがとう。','Terima kasih sudah membantu.'],['学ぶ','Belajar','毎日新しいことを学びます。','Saya belajar hal baru setiap hari.']],phrases:[['お元気ですか。','Apa kabar?'],['ありがとうございます。','Terima kasih banyak.']]},
+ Indonesian:{code:'ID',label:'INDONESIA',words:[['Semangat','Enthusiasm · Spirit','Tetap semangat untuk belajar.','Keep your spirit up while learning.'],['Berlatih','To practice','Saya berlatih setiap hari.','I practice every day.']],phrases:[['Apa kabar hari ini?','How are you today?'],['Senang bertemu denganmu.','Nice to meet you.']]},
+ French:{code:'FR',label:'FRANÇAIS',words:[['Bonjour','Halo · Selamat pagi','Bonjour, comment allez-vous?','Halo, apa kabar?'],['Merci','Terima kasih','Merci beaucoup pour votre aide.','Terima kasih banyak atas bantuan Anda.']],phrases:[['Comment allez-vous?','Apa kabar?'],['Enchanté de vous rencontrer.','Senang bertemu dengan Anda.']]}
 };
-const phrases = [
-  ['Could you help me, please?', 'Bisakah kamu membantu saya?'],
-  ['I am learning something new.', 'Saya sedang mempelajari sesuatu yang baru.'],
-  ['Would you mind speaking slowly?', 'Bisakah kamu berbicara lebih pelan?'],
-  ['It is nice to meet you.', 'Senang bertemu denganmu.']
-];
-function toast(message) {
-  const el = $('#toast'); el.textContent = message; el.classList.add('show');
-  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
-}
-function applyTheme(theme) {
-  state.theme = theme; document.body.dataset.theme = theme; storage.set('theme', theme);
-  $$('.theme-option').forEach(button => button.classList.toggle('selected', button.dataset.theme === theme));
-}
-function updateGoal() {
-  $('#goalDone').textContent = state.learned;
-  $('#goalTotal').textContent = state.goal;
-  $('#goalProgress').style.width = Math.min(100, state.learned / state.goal * 100) + '%';
-  $('#totalLearned').textContent = state.total;
-}
-function openModal(id) { const modal = $('#' + id); modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
-function closeModal(id) { const modal = $('#' + id); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
-function speak(text) {
-  if (!('speechSynthesis' in window)) return toast('Fitur suara belum tersedia di browser ini.');
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; utterance.rate = .85;
-  window.speechSynthesis.speak(utterance);
-}
-applyTheme(state.theme); updateGoal();
-$('#studyTime').innerHTML = '0 <small>menit</small>';
-$('#dateGreeting').textContent = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase();
-$('#themeQuick').addEventListener('click', () => openModal('themeModal'));
-$('#themeGrid').addEventListener('click', event => {
-  const button = event.target.closest('[data-theme]'); if (!button) return;
-  applyTheme(button.dataset.theme); toast('Tema tampilan berhasil diterapkan.');
-});
-$('#editGoal').addEventListener('click', () => openModal('goalModal'));
-$$('[data-goal]').forEach(button => button.addEventListener('click', () => {
-  state.goal = Number(button.dataset.goal); storage.set('goal', state.goal); updateGoal(); closeModal('goalModal'); toast('Target harian diperbarui.');
-}));
-$$('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(button.dataset.close)));
-$$('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(backdrop.id); }));
-$('#markLearned').addEventListener('click', () => {
-  if (state.learned >= state.goal) return toast('Target harianmu sudah tercapai. Hebat!');
-  state.learned++; state.total++; storage.set('learned',state.learned); storage.set('total',state.total); updateGoal();
-  toast(state.learned >= state.goal ? 'Target harian tercapai! Luar biasa.' : 'Kata berhasil ditambahkan ke progres.');
-});
-$('#speakWord').addEventListener('click', () => speak($('#dailyWord').textContent));
-$('#speakPhrase').addEventListener('click', () => speak($('#phraseText').textContent));
-$('#nextPhrase').addEventListener('click', () => {
-  state.phrase = (state.phrase + 1) % phrases.length;
-  $('#phraseText').textContent = phrases[state.phrase][0]; $('#phraseTranslation').textContent = phrases[state.phrase][1];
-});
-$('#continueLearning').addEventListener('click', () => toast('Ruang belajar akan segera dibuka pada tahap pengembangan berikutnya.'));
-$('#allLanguages').addEventListener('click', () => toast('Katalog bahasa sedang disiapkan.'));
-$$('[data-method]').forEach(button => button.addEventListener('click', () => {
-  const names = {vocabulary:'Kosakata',listening:'Mendengarkan',speaking:'Berbicara',quiz:'Kuis & permainan'};
-  toast('Mode ' + names[button.dataset.method] + ' dipilih. Modul akan segera tersedia.');
-}));
-function setExperience(value) {
-  state.experience = value; storage.set('experience',value);
-  const kids = value === 'kids';
-  $('#profileName').textContent = kids ? 'Kids Learner' : 'Adult Learner';
-  $('#profileType').textContent = kids ? 'Fun learning space' : 'Personal learning';
-  $('#profileAvatar').textContent = kids ? 'K' : 'A'; $('#accountButton').textContent = kids ? 'K' : 'A';
-  if (kids && state.theme === 'modern') applyTheme('playful');
-  toast(kids ? 'Pengalaman Kids dipilih.' : 'Pengalaman Adult dipilih.');
-}
-$('#profileSwitch').addEventListener('click', () => setExperience(state.experience === 'kids' ? 'adult' : 'kids'));
-$('#accountButton').addEventListener('click', () => setExperience(state.experience === 'kids' ? 'adult' : 'kids'));
-setExperience(state.experience);
-$('#mobileMenu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
-$$('.nav-link').forEach(link => link.addEventListener('click', () => {
-  $$('.nav-link').forEach(item => item.classList.remove('active')); link.classList.add('active'); $('#sidebar').classList.remove('open');
-}));
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
+const state={
+ theme:store.get('theme','modern'),goal:store.get('goal',20),learned:store.get('learned',0),total:store.get('total',0),
+ experience:store.get('experience','adult'),language:store.get('language','English'),wordIndex:store.get('wordIndex',0),
+ phraseIndex:0,studySeconds:store.get('studySeconds',0),startedAt:Date.now(),quizScore:store.get('quizScore',0)
+};
+let modalLayer;
+function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
+function applyTheme(theme){state.theme=theme;document.body.dataset.theme=theme;store.set('theme',theme);$$('.theme-option').forEach(b=>b.classList.toggle('selected',b.dataset.theme===theme))}
+function updateProgress(){ $('#goalDone').textContent=state.learned;$('#goalTotal').textContent=state.goal;$('#goalProgress').style.width=Math.min(100,state.learned/state.goal*100)+'%';$('#totalLearned').textContent=state.total; }
+function openModal(id){const m=$('#'+id);m.classList.add('open');m.setAttribute('aria-hidden','false')}
+function closeModal(id){const m=$('#'+id);if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true')}}
+function speak(text,lang){if(!('speechSynthesis'in window)){toast('Text-to-speech belum didukung browser ini.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||({English:'en-US',Sunda:'id-ID',Japanese:'ja-JP',Indonesian:'id-ID',French:'fr-FR'}[state.language]||'en-US');u.rate=.85;speechSynthesis.speak(u)}
+function currentData(){return dictionaries[state.language]||dictionaries.English}
+function renderWord(){const d=currentData(),w=d.words[state.wordIndex%d.words.length];$('#dailyWord').textContent=w[0];$('#dailyMeaning').textContent=w[1];$('#dailyExample').textContent='“'+w[2]+'”';$('.word-language').textContent=d.label;$('.day-tag').textContent=String(state.wordIndex+1).padStart(2,'0')+' / '+String(d.words.length).padStart(2,'0')}
+function renderPhrase(){const p=currentData().phrases[state.phraseIndex%currentData().phrases.length];$('.phrase-language').textContent=currentData().label+' · DAILY CONVERSATION';$('#phraseText').textContent=p[0];$('#phraseTranslation').textContent=p[1]}
+function saveLearning(){state.learned++;state.total++;state.wordIndex++;store.set('learned',state.learned);store.set('total',state.total);store.set('wordIndex',state.wordIndex);updateProgress();renderWord();toast(state.learned>=state.goal?'Target harian tercapai! Hebat!':'Progres tersimpan. Lanjut ke kata berikutnya!')}
+function setExperience(value){state.experience=value;store.set('experience',value);const kids=value==='kids';$('#profileName').textContent=kids?'Kids Learner':'Adult Learner';$('#profileType').textContent=kids?'Fun learning space':'Personal learning';$('#profileAvatar').textContent=kids?'K':'A';$('#accountButton').textContent=kids?'K':'A';if(kids&&state.theme==='modern')applyTheme('playful');toast(kids?'Mode Kids aktif.':'Mode Adult aktif.')}
+function featureModal(title,html){if(!modalLayer){modalLayer=document.createElement('div');modalLayer.id='featureModal';modalLayer.className='modal-backdrop';modalLayer.innerHTML='<section class="modal small-modal" role="dialog" aria-modal="true"><div class="modal-heading"><div><p class="eyebrow">HYDIBS LEARNING SPACE</p><h2 id="featureTitle"></h2></div><button class="icon-button" id="featureClose" aria-label="Tutup">×</button></div><div id="featureBody"></div></section>';document.body.appendChild(modalLayer);modalLayer.addEventListener('click',e=>{if(e.target===modalLayer)modalLayer.classList.remove('open')});$('#featureClose').addEventListener('click',()=>modalLayer.classList.remove('open'))}$('#featureTitle').textContent=title;$('#featureBody').innerHTML=html;modalLayer.classList.add('open');return $('#featureBody')}
+function chooseLanguage(){const body=featureModal('Pilih bahasa yang ingin dipelajari','<p class="muted">Pilih bahasa untuk memperbarui kosakata dan kalimat latihan.</p><div class="feature-list">'+Object.entries(dictionaries).map(([name,d])=>'<button class="feature-row" data-language="'+name+'"><span class="feature-code">'+d.code+'</span><span><b>'+name+'</b><small>'+d.label+'</small></span><span>→</span></button>').join('')+'</div>');body.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{state.language=b.dataset.language;state.wordIndex=0;state.phraseIndex=0;store.set('language',state.language);renderWord();renderPhrase();modalLayer.classList.remove('open');toast('Bahasa '+state.language+' dipilih.')}))}
+function openLesson(){const d=currentData(),w=d.words[state.wordIndex%d.words.length];const body=featureModal('Pelajaran: '+w[0],'<span class="level-tag">'+d.label+' · PELAJARAN KOSAKATA</span><h3 class="lesson-word">'+w[0]+'</h3><p>'+w[1]+'</p><div class="word-example"><span>CONTOH PENGGUNAAN</span><p>'+w[2]+'</p><small>'+w[3]+'</small></div><div class="lesson-actions"><button class="outline-button" id="lessonListen">♫ Dengarkan</button><button class="primary-button" id="lessonDone">Sudah dipelajari →</button></div>');body.querySelector('#lessonListen').onclick=()=>speak(w[0]);body.querySelector('#lessonDone').onclick=()=>{saveLearning();modalLayer.classList.remove('open')}}
+function openListening(){const d=currentData(),w=d.words[state.wordIndex%d.words.length];const body=featureModal('Latihan mendengarkan','<p class="muted">Dengarkan kata, lalu pilih arti yang tepat.</p><button class="sound-button" id="listenPlay" aria-label="Putar audio">♫</button><div class="quiz-options">'+[w[1],d.words[(state.wordIndex+1)%d.words.length][1],'Tidak tahu'].sort(()=>Math.random()-.5).map((v)=>'<button class="quiz-option" data-answer="'+v.replace(/"/g,'&quot;')+'">'+v+'</button>').join('')+'</div><p class="muted" id="listenFeedback" aria-live="polite"></p>');body.querySelector('#listenPlay').onclick=()=>speak(w[0]);body.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{const ok=b.dataset.answer===w[1];$('#listenFeedback').textContent=ok?'Benar! Bagus sekali.':'Belum tepat. Arti yang benar: '+w[1];if(ok)state.quizScore++})}
+function openSpeaking(){const d=currentData(),w=d.words[state.wordIndex%d.words.length];const body=featureModal('Latihan berbicara','<p class="muted">Ucapkan kata berikut dengan jelas. Kamu juga bisa mendengarkan contoh pengucapannya.</p><h3 class="lesson-word">'+w[0]+'</h3><div class="lesson-actions"><button class="outline-button" id="speakExample">♫ Dengarkan contoh</button><button class="primary-button" id="recordSpeech">● Mulai bicara</button></div><p class="muted" id="speechResult" aria-live="polite">Izin mikrofon hanya diminta saat kamu menekan tombol mulai bicara.</p>');body.querySelector('#speakExample').onclick=()=>speak(w[0]);body.querySelector('#recordSpeech').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#speechResult').textContent='Pengenalan suara tidak didukung browser ini. Gunakan tombol dengarkan untuk latihan mandiri.';return}const rec=new SR();rec.lang=({English:'en-US',Sunda:'id-ID',Japanese:'ja-JP',Indonesian:'id-ID',French:'fr-FR'})[state.language];rec.onresult=e=>{$('#speechResult').textContent='Terdengar: '+e.results[0][0].transcript};rec.onerror=()=>$('#speechResult').textContent='Mikrofon tidak tersedia atau izin belum diberikan.';rec.start();$('#speechResult').textContent='Mendengarkan... ucapkan sekarang.'}}
+function openQuiz(){const d=currentData(),w=d.words[state.wordIndex%d.words.length],choices=[w[1],d.words[(state.wordIndex+1)%d.words.length][1],d.words[(state.wordIndex+2)%d.words.length][1]];const body=featureModal('Kuis kosakata','<p class="muted">Apa arti kata berikut?</p><h3 class="lesson-word">'+w[0]+'</h3><div class="quiz-options">'+choices.map(v=>'<button class="quiz-option" data-answer="'+v.replace(/"/g,'&quot;')+'">'+v+'</button>').join('')+'</div><p id="quizFeedback" class="muted" aria-live="polite"></p><button class="primary-button" id="quizNext" disabled>Lanjutkan →</button>');let answered=false;body.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.dataset.answer===w[1];$('#quizFeedback').textContent=ok?'Jawaban benar!':'Jawaban benar: '+w[1];if(ok)state.quizScore++;body.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);$('#quizNext').disabled=false});body.querySelector('#quizNext').onclick=()=>{modalLayer.classList.remove('open');if(answered)saveLearning()}}
+function openSettings(){const body=featureModal('Pengaturan HYDIBS','<div class="settings-list"><label>Bahasa belajar<select id="settingLanguage">'+Object.keys(dictionaries).map(n=>'<option '+(n===state.language?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Pengalaman pengguna<select id="settingExperience"><option value="adult" '+(state.experience==='adult'?'selected':'')+'>Adult</option><option value="kids" '+(state.experience==='kids'?'selected':'')+'>Kids</option></select></label><button class="outline-button" id="settingTheme">Ubah tema tampilan</button><button class="outline-button" id="resetProgress">Reset progres di perangkat ini</button></div>');body.querySelector('#settingLanguage').onchange=e=>{state.language=e.target.value;store.set('language',state.language);state.wordIndex=0;renderWord();renderPhrase();toast('Bahasa diperbarui.')};body.querySelector('#settingExperience').onchange=e=>setExperience(e.target.value);body.querySelector('#settingTheme').onclick=()=>{modalLayer.classList.remove('open');openModal('themeModal')};body.querySelector('#resetProgress').onclick=()=>{if(confirm('Hapus progres belajar lokal pada perangkat ini?')){state.learned=0;state.total=0;state.wordIndex=0;state.studySeconds=0;['learned','total','wordIndex','studySeconds'].forEach(k=>store.set(k,0));updateProgress();renderWord();toast('Progres lokal direset.')}}}
+applyTheme(state.theme);setExperience(state.experience);renderWord();renderPhrase();updateProgress();
+$('#dateGreeting').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase();
+const today=new Date().toISOString().slice(0,10),last=store.get('lastStudyDate','');let streak=store.get('streak',0);if(last!==today){streak=last&&((Date.now()-new Date(last).getTime())/86400000)<2?streak+1:1;store.set('streak',streak);store.set('lastStudyDate',today)}$('#streakCount').textContent=streak+' hari';
+$('#themeQuick').onclick=()=>openModal('themeModal');$('#themeGrid').onclick=e=>{const b=e.target.closest('[data-theme]');if(b){applyTheme(b.dataset.theme);toast('Tema tampilan diterapkan dan tersimpan.')}};
+$('#editGoal').onclick=()=>openModal('goalModal');$$('[data-goal]').forEach(b=>b.onclick=()=>{state.goal=Number(b.dataset.goal);store.set('goal',state.goal);updateProgress();closeModal('goalModal');toast('Target harian diperbarui.')});
+$$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));$$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('#markLearned').onclick=saveLearning;$('#speakWord').onclick=()=>speak(currentData().words[state.wordIndex%currentData().words.length][0]);$('#speakPhrase').onclick=()=>speak(currentData().phrases[state.phraseIndex%currentData().phrases.length][0]);
+$('#nextPhrase').onclick=()=>{state.phraseIndex=(state.phraseIndex+1)%currentData().phrases.length;renderPhrase()};
+$('#continueLearning').onclick=openLesson;$('#allLanguages').onclick=chooseLanguage;
+$$('[data-method]').forEach(b=>b.onclick=()=>({vocabulary:openLesson,listening:openListening,speaking:openSpeaking,quiz:openQuiz}[b.dataset.method])());
+$('#profileSwitch').onclick=()=>setExperience(state.experience==='kids'?'adult':'kids');$('#accountButton').onclick=openSettings;
+$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');
+$$('.nav-link').forEach(a=>a.addEventListener('click',e=>{const href=a.getAttribute('href');if(href==='#settings'){e.preventDefault();openSettings()}else if(href==='#saved'){e.preventDefault();featureModal('Kosakata tersimpan','<p class="muted">Kata yang kamu tandai akan muncul di sini. Materi latihan tersimpan di perangkat ini.</p><button class="primary-button" id="savedPractice">Pelajari kata berikutnya →</button>');$('#savedPractice').onclick=openLesson}else{$$('.nav-link').forEach(x=>x.classList.remove('active'));a.classList.add('active')}$('#sidebar').classList.remove('open')}));
+$$('.streak-pill').forEach(b=>b.onclick=()=>toast('Kamu sudah belajar '+streak+' hari beruntun. Pertahankan kebiasaan baikmu!'));
+setInterval(()=>{state.studySeconds++;if(state.studySeconds%60===0){store.set('studySeconds',state.studySeconds);$('#studyTime').innerHTML=Math.floor(state.studySeconds/60)+' <small>menit</small>'}},1000);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
