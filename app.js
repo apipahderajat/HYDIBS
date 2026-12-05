@@ -44,12 +44,14 @@ function openCoursePath(){
 }
 function openLesson(unitIndex=0){
  const d=currentData(),w=d.words[state.wordIndex%d.words.length],kids=state.experience==='kids';
+ const unitTitles=kids?['Halo dan perkenalan','Keluarga dan teman','Dunia di sekitarku']:['Sapaan dan perkenalan','Aktivitas sehari-hari','Percakapan praktis'];
+ const unitTitle=unitTitles[unitIndex]||unitTitles[0];
  let step=0,answered=false,finished=false;
  const steps=[kids?'Kenali kata baru':'Pelajari kosakata',kids?'Dengarkan bunyinya':'Dengarkan pelafalan',kids?'Coba jawab!':'Uji pemahaman'];
- const body=featureModal(kids?'Ayo belajar!':'Ruang belajar','');
+ const body=featureModal(kids?'Ayo belajar!':unitTitle, '');
  function render(){
   const pct=Math.round((step+1)/steps.length*100);
-  const header='<div class="lesson-step-head"><span class="level-tag">'+d.label+' · '+(kids?'PETUALANGAN':'PELAJARAN')+'</span><span class="lesson-step-count">LANGKAH '+(step+1)+' / 3</span></div><div class="lesson-step-track"><span style="width:'+pct+'%"></span></div><h3 class="lesson-step-title">'+steps[step]+'</h3>';
+  const header='<div class="lesson-step-head"><span class="level-tag">'+d.label+' · '+unitTitle.toUpperCase()+'</span><span class="lesson-step-count">LANGKAH '+(step+1)+' / 3</span></div><div class="lesson-step-track"><span style="width:'+pct+'%"></span></div><h3 class="lesson-step-title">'+steps[step]+'</h3>';
   let content='';
   if(step===0){
    content='<div class="lesson-focus"><span class="lesson-spark">'+(kids?'✦':'Aa')+'</span><h3 class="lesson-word">'+w[0]+'</h3><p>'+w[1]+'</p></div><div class="lesson-example"><span>CONTOH PENGGUNAAN</span><p>'+w[2]+'</p><small>'+w[3]+'</small></div><p class="lesson-hint">'+(kids?'Baca kata dan artinya pelan-pelan, ya!':'Pahami makna kata dan perhatikan penggunaannya dalam kalimat.')+'</p>';
