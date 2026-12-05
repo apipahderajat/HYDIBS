@@ -166,7 +166,7 @@ function openSentenceBuilder(){
  function refresh(){answer.textContent=chosen.length?chosen.map(x=>x.part).join(' '):'Pilih potongan kata di bawah ini…';parts.querySelectorAll('[data-part]').forEach(b=>b.disabled=chosen.some(x=>x.id===Number(b.dataset.part)));}
  parts.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{chosen.push({id:Number(b.dataset.part),part:exercise.parts[Number(b.dataset.part)]});refresh()});
  body.querySelector('#sentenceReset').onclick=()=>{chosen=[];refresh();body.querySelector('#sentenceFeedback').textContent=''};
- body.querySelector('#sentenceCheck').onclick=()=>{const value=chosen.map(x=>x.part).join(' ');body.querySelector('#sentenceFeedback').textContent=value===exercise.answer?'Tepat! '+exercise.translation:'Belum tepat. Coba susun kembali potongan katanya.';};
+ body.querySelector('#sentenceCheck').onclick=()=>{const value=chosen.map(x=>x.part).join(state.language==='Japanese'?'':' ');body.querySelector('#sentenceFeedback').textContent=value===exercise.answer?'Tepat! '+exercise.translation:'Belum tepat. Coba susun kembali potongan katanya.';};
 }
 
 applyTheme(state.theme);setExperience(state.experience);renderWord();renderPhrase();updateProgress();
