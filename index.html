@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#home">Lewati ke konten utama</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#home" aria-label="HYDIBS Home">
@@ -39,9 +40,9 @@
       </div>
     </aside>
 
-    <main class="main-content" id="home">
+    <main class="main-content" id="home" tabindex="-1">
       <header class="topbar">
-        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="false">☰</button>
         <div class="breadcrumb">Ruang belajar <span>/</span> <strong>Beranda</strong></div>
         <div class="top-actions">
           <button class="streak-pill" title="Hari belajar beruntun">♨ <span id="streakCount">0 hari</span></button>
@@ -50,10 +51,10 @@
         </div>
       </header>
 
-      <section class="welcome-row">
+      <section class="welcome-row" aria-labelledby="welcomeTitle">
         <div>
           <p class="eyebrow" id="dateGreeting">RUANG BELAJAR HARI INI</p>
-          <h1>Terus bertumbuh,<br><em>satu kata setiap hari.</em></h1>
+          <h1 id="welcomeTitle">Terus bertumbuh,<br><em>satu kata setiap hari.</em></h1>
           <p class="welcome-copy">Belajar bahasa baru dimulai dari langkah kecil. Mari lanjutkan perjalananmu.</p>
         </div>
         <div class="welcome-art" aria-hidden="true"><div class="art-sun"></div><div class="art-book">あ<br><span>Aa</span></div><div class="art-orbit"></div></div>
@@ -65,7 +66,7 @@
           <article class="goal-card panel">
             <div class="goal-top"><span class="mini-icon">◎</span><span class="muted-label">TARGET HARIAN</span><span class="goal-chip">Hari ini</span></div>
             <div class="goal-number"><strong id="goalDone">0</strong><span>/ <b id="goalTotal">20</b> kata</span></div>
-            <div class="progress-track"><span id="goalProgress"></span></div>
+            <div class="progress-track" role="progressbar" aria-label="Progres target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goalProgress"></span></div>
             <p class="muted">Setiap kata yang kamu kuasai membawa satu langkah lebih dekat.</p>
           </article>
           <article class="stat-card panel"><span class="stat-icon lavender">✧</span><p class="muted-label">TOTAL DIPELAJARI</p><strong id="totalLearned">0</strong><small>kosakata tersimpan</small></article>
