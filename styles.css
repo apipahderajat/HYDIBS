@@ -125,3 +125,5 @@ body[data-theme="dark"] .offline-status{background:var(--surface-2)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.skip-link{position:fixed;top:10px;left:10px;z-index:50;padding:10px 14px;background:var(--surface);color:var(--ink);border:2px solid var(--accent);border-radius:9px;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}
