@@ -42,3 +42,11 @@ This repository currently contains the UI foundation, not a complete production 
 
 ## Development
 This first iteration is a static PWA and can be previewed through GitHub Pages. The interface is intentionally being established before the full backend and learning engine are connected.
+
+
+## Learning Content System — current foundation
+- Structured CEFR catalogue from A1 to C2, with honest availability labels: the current prototype contains sample A1 entries; higher levels are catalogue placeholders, not published courses.
+- Topic filtering for sample vocabulary and daily phrases across the five included language dictionaries.
+- Introductory grammar examples and a sentence-ordering exercise for the included sample languages.
+- Local spaced-repetition queue: newly learned vocabulary is scheduled for review and can be rated Sulit / Baik / Mudah. Review scheduling is device-local and is not synchronized across devices.
+- Content and progress remain sample/local-first. A reviewed editorial curriculum, broader question bank, age-banded Kids content, cloud sync, downloadable audio, and full A1–C2 coverage remain future delivery work.
